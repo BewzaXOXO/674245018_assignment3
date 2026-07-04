@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>รายงานยอดขาย</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            color: #333;
+        }
+        h2, h3 {
+            margin-top: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 5px 0;
+        }
+        .summary {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>รายงานยอดขายเครื่องดื่ม</h2>
+    
+    <h3>ยอดขายรายวันและสถานะ</h3>
+    <ul id="daily-sales"></ul>
+
+    <h3>สรุปผลยอดขาย</h3>
+    <div id="summary" class="summary"></div>
+
+<script>
+    let sales = [120, 85, 150, 95, 200, 60, 175];
+
+    function getStatus(sale) {
+        if (sale >= 150) return " (ยอดขายดี)";
+        if (sale >= 90) return " (ยอดขายปานกลาง)";
+        return " (ต้องปรับปรุง)";
+    }
+
+    let totalSales = 0;
+    let maxSale = sales[0];
+    let minSale = sales[0];
+    let maxDay = 1;
+    let minDay = 1;
+    
+    let dailyListHTML = "";
+
+    for (let i = 0; i < sales.length; i++) {
+        let currentSale = sales[i];
+        let dayNumber = i + 1;
+        
+        totalSales += currentSale;
+
+        dailyListHTML += `<li>Day ${dayNumber}: ${currentSale} แก้ว${getStatus(currentSale)}</li>`;
+
+        if (currentSale > maxSale) {
+            maxSale = currentSale;
+            maxDay = dayNumber;
+        }
+
+        if (currentSale < minSale) {
+            minSale = currentSale;
+            minDay = dayNumber;
+        }
+    }
+
+    let averageSales = (totalSales / sales.length).toFixed(2);
+
+    document.getElementById("daily-sales").innerHTML = dailyListHTML;
+    document.getElementById("summary").innerHTML = `
+        <p>ยอดขายรวมทั้งหมด: ${totalSales} แก้ว</p>
+        <p>ยอดขายเฉลี่ยต่อวัน: ${averageSales} แก้ว</p>
+        <p>วันที่มียอดขายสูงสุด: Day ${maxDay} (${maxSale} แก้ว)</p>
+        <p>วันที่มียอดขายต่ำสุด: Day ${minDay} (${minSale} แก้ว)</p>
+    `;
+</script>
+
+</body>
+</html>
